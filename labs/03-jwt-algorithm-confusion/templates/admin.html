@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+{% if allowed %}
+<p class="ok">Willkommen im Admin-Bereich, <strong>{{ user }}</strong>.</p>
+<p>Hier koennte man z. B. Benutzer loeschen. (Im Lab passiert nichts.)</p>
+{% else %}
+<p class="error">Kein Zugriff. Nur <code>admin</code> darf hier hinein.
+{% if user %}Du bist als <strong>{{ user }}</strong> angemeldet.{% else %}Du bist nicht angemeldet.{% endif %}</p>
+{% endif %}
+{% endblock %}

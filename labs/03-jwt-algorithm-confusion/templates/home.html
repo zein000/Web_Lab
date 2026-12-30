@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% if user %}
+<p class="ok">Angemeldet als <strong>{{ user }}</strong>.</p>
+<form method="post" action="/logout"><button>Abmelden</button></form>
+{% else %}
+<p>Nicht angemeldet. Testkonto: <code>wiener</code> / <code>lab-wiener-passwort</code>.</p>
+<form method="post" action="/login">
+<label>Benutzername <input name="username" value="wiener"></label>
+<label>Passwort <input name="password" type="password"></label>
+<button>Anmelden</button>
+</form>
+{% endif %}
+{% endblock %}
