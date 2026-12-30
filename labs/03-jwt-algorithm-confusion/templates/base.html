@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT Algorithm Confusion ({{ version }})</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; color: #1d2430; }
+.badge { padding: .2rem .6rem; border-radius: 4px; color: #fff; background: {{ '#b3261e' if version == 'verwundbar' else '#1b6e3c' }}; }
+nav a { margin-right: 1rem; }
+pre { background: #f1f3f7; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+input { font: inherit; padding: .4rem; } label { display: block; margin: .6rem 0; }
+button { font: inherit; padding: .4rem 1rem; }
+.error { color: #b3261e; }
+.ok { color: #1b6e3c; }
+</style>
+</head>
+<body>
+<h1>Mein Konto <span class="badge">{{ version }}</span></h1>
+<nav><a href="/">Start</a><a href="/admin">Admin-Bereich</a><a href="/jwks">Oeffentlicher Schluessel</a></nav>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% block content %}{% endblock %}
+{% if token %}
+<h2>Dein aktuelles Token (Cookie "session")</h2>
+<pre>{{ token }}</pre>
+<p>Dieses Token ist mit RS256 signiert. Der oeffentliche Schluessel zum Pruefen
+steht unter <a href="/jwks">/jwks</a>.</p>
+{% endif %}
+</body>
+</html>
